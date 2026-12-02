@@ -95,8 +95,8 @@ const skillHighlightData: (Omit<SkillHighlight, "title" | "description" | "resul
       en: "Agents that call real tools, with business rules in tested code and document search so answers come with a source.",
     },
     result: {
-      pt: "Guru: agente em produção no time da Cielo",
-      en: "Guru: an agent in production on a Cielo team",
+      pt: "Guru: agente de IA que tirava dúvidas do time na Cielo",
+      en: "Guru: an AI agent that answered a Cielo team's questions",
     },
     tags: ["Python", "LLMs", "Tool calling", "RAG"],
     icon: "bot",

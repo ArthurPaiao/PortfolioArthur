@@ -31,11 +31,11 @@ const localized = {
   about: {
     pt: [
       "Estou no último ano de Engenharia de Software na São Judas e passei dois anos na Cielo, empresa de meios de pagamento. No último trecho, de setembro a novembro de 2026, fui estagiário de desenvolvimento no time do projeto de cancelamento: Java 21 e 25 com Spring Boot, testes com Mockito, banco Oracle e revisão de código dos colegas.",
-      "Antes disso, no time de Intercâmbio e Fee, construí o Guru, um agente de IA em Copilot Studio que o time usa no Teams, e serviços em Python que tiravam trabalho manual da equipe. Foi ali que peguei gosto por IA que dá para auditar: a regra de negócio fica em código testado, o modelo decide quando chamar cada ferramenta e toda decisão aparece no histórico.",
+      "Antes disso, no time de Intercâmbio e Fee, construí o Guru, um agente de IA que ajudava o time nas dúvidas do dia a dia, consultado pelo Copilot Studio, e um serviço em Python que consulta CNPJs inativos por API. Foi ali que peguei gosto por IA que dá para auditar: a regra de negócio fica em código testado, o modelo decide quando chamar cada ferramenta e toda decisão aparece no histórico.",
     ],
     en: [
       "I'm in my final year of Software Engineering at São Judas, and I spent two years at Cielo, a Brazilian payments company. In the last stretch, from September to November 2026, I was a software development intern on the cancellations project team: Java 21 and 25 with Spring Boot, Mockito tests, an Oracle database and code reviews for my teammates.",
-      "Before that, on the Interchange & Fees team, I built Guru, an AI agent in Copilot Studio that the team uses in Teams, plus Python services that took manual work off the team. That's where I got hooked on AI you can audit: business rules live in tested code, the model decides when to call each tool, and every decision shows up in the history.",
+      "Before that, on the Interchange & Fees team, I built Guru, an AI agent that helped the team with day-to-day questions, accessed through Copilot Studio, plus a Python service that checks inactive company IDs (CNPJ) through an API. That's where I got hooked on AI you can audit: business rules live in tested code, the model decides when to call each tool, and every decision shows up in the history.",
     ],
   },
   education: {

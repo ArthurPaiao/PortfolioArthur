@@ -55,23 +55,16 @@ export const experience: ExperienceData[] = [
     bullets: [
       {
         text: {
-          pt: "Construí o Guru, agente de IA em Copilot Studio integrado ao Teams e ao SharePoint, em produção no time.",
-          en: "Built Guru, an AI agent in Copilot Studio integrated with Teams and SharePoint, in production on the team.",
+          pt: "Construí o Guru, um agente de IA que ajudava o time nas dúvidas do dia a dia da área, consultado pelo Copilot Studio.",
+          en: "Built Guru, an AI agent that helped the team with day-to-day questions about the area, accessed through Copilot Studio.",
         },
         highlight: { pt: "Agente de IA", en: "AI agent" },
       },
       {
         text: {
-          pt: "Criei um serviço em Python que consulta CNPJs inativos por API e alimenta o motor do MCC Fit.",
-          en: "Built a Python service that checks inactive company IDs (CNPJ) through an API and feeds the MCC Fit engine.",
+          pt: "Criei um serviço em Python que consulta CNPJs inativos por API.",
+          en: "Built a Python service that checks inactive company IDs (CNPJ) through an API.",
         },
-      },
-      {
-        text: {
-          pt: "Automatizei em Python a produção de materiais para a ABECS.",
-          en: "Automated the production of materials for ABECS with Python.",
-        },
-        highlight: { pt: "-40% tempo", en: "-40% time" },
       },
       {
         text: {
