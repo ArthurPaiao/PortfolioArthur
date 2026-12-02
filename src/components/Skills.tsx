@@ -1,4 +1,4 @@
-import { Code, Database, GitBranch, Monitor, Server, TrendingUp, Zap, LucideIcon } from "lucide-react";
+import { Bot, Code, Database, FlaskConical, GitBranch, Monitor, Server, TrendingUp, LucideIcon } from "lucide-react";
 import { getSkillGroups, getSkillHighlights, type SkillGroup, type SkillHighlight } from "@/data/skills";
 import type { Locale } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/ui";
@@ -6,13 +6,14 @@ import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 
 const highlightIcons: Record<SkillHighlight["icon"], LucideIcon> = {
+  bot: Bot,
   server: Server,
   monitor: Monitor,
-  zap: Zap,
-  database: Database,
+  flask: FlaskConical,
 };
 
 const groupIcons: Record<SkillGroup["icon"], LucideIcon> = {
+  bot: Bot,
   code: Code,
   monitor: Monitor,
   server: Server,

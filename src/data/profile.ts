@@ -1,5 +1,4 @@
 import { tr, type Locale } from "@/i18n/locales";
-import { certifications } from "./certifications";
 import { projects } from "./projects";
 
 // Dados que não mudam com o idioma (links, nome, URL do site)
@@ -16,28 +15,28 @@ export const profile = {
 const languages = [
   { name: { pt: "Português", en: "Portuguese" }, level: { pt: "Nativo", en: "Native" } },
   { name: { pt: "Espanhol", en: "Spanish" }, level: { pt: "Avançado", en: "Advanced" } },
-  { name: { pt: "Inglês", en: "English" }, level: { pt: "Intermediário", en: "Intermediate" } },
+  { name: { pt: "Inglês", en: "English" }, level: { pt: "Avançado", en: "Advanced" } },
 ];
 
 const localized = {
-  role: { pt: "Desenvolvedor Full Stack", en: "Full Stack Developer" },
+  role: { pt: "AI Engineer e Desenvolvedor Full Stack", en: "AI Engineer and Full Stack Developer" },
   currentPosition: {
-    pt: "Estagiário de Engenharia de Software na Cielo",
-    en: "Software Engineering Intern at Cielo",
+    pt: "Aberto a vagas de AI Engineer e Full Stack",
+    en: "Open to AI Engineer and Full Stack roles",
   },
   location: { pt: "São Paulo, SP", en: "São Paulo, Brazil" },
   summary: {
-    pt: "Sou desenvolvedor full stack e estagiário na Cielo. Escrevo Java com Spring Boot no back-end e React com TypeScript no front, e me formo em Engenharia de Software em dezembro de 2026.",
-    en: "I'm a full stack developer and an intern at Cielo. I write Java with Spring Boot on the back end and React with TypeScript on the front end, and I graduate in Software Engineering in December 2026.",
+    pt: "Construo agentes de IA que usam ferramentas de verdade e o software full stack em volta deles: Python e LLMs nos agentes, Java com Spring Boot no back-end e React com TypeScript no front. Me formo em Engenharia de Software em dezembro de 2026.",
+    en: "I build AI agents that use real tools, and the full stack software around them: Python and LLMs for the agents, Java with Spring Boot on the back end and React with TypeScript on the front end. I graduate in Software Engineering in December 2026.",
   },
   about: {
     pt: [
-      "Estou no último ano de Engenharia de Software na São Judas e, desde setembro de 2026, sou estagiário de engenharia na Cielo. O time cuida de uma aplicação Java com Spring Boot, e meu trabalho lá vai de migrar o projeto do Java 21 para o 25 a apagar classes que ninguém usava mais, escrever testes e revisar o código dos colegas.",
-      "Antes disso, passei dois anos em áreas de negócio da Cielo e um na Johnson & Johnson automatizando o que dava: planilhas no Excel, scripts em Python e SQL e um bot no Power Automate que tirou 10 horas por semana de trabalho manual do time. Foi ali que peguei o hábito de perguntar qual problema o código resolve antes de escrever a primeira linha, e de conferir depois se resolveu mesmo.",
+      "Estou no último ano de Engenharia de Software na São Judas e passei dois anos na Cielo, empresa de meios de pagamento. No último trecho, de setembro a novembro de 2026, fui estagiário de desenvolvimento no time do projeto de cancelamento: Java 21 e 25 com Spring Boot, testes com Mockito, banco Oracle e revisão de código dos colegas.",
+      "Antes disso, no time de Intercâmbio e Fee, construí o Guru, um agente de IA em Copilot Studio que o time usa no Teams, e serviços em Python que tiravam trabalho manual da equipe. Foi ali que peguei gosto por IA que dá para auditar: a regra de negócio fica em código testado, o modelo decide quando chamar cada ferramenta e toda decisão aparece no histórico.",
     ],
     en: [
-      "I'm in my final year of Software Engineering at São Judas, and since September 2026 I've been a software engineering intern at Cielo. The team maintains a Java application built with Spring Boot, and my work there ranges from migrating the project from Java 21 to 25 to deleting classes nobody used anymore, writing tests and reviewing my teammates' code.",
-      "Before that, I spent two years on business teams at Cielo and one at Johnson & Johnson automating whatever I could: Excel spreadsheets, Python and SQL scripts, and a Power Automate bot that took 10 hours a week of manual work off the team. That's where I picked up the habit of asking what problem the code solves before writing the first line, and checking afterwards whether it actually did.",
+      "I'm in my final year of Software Engineering at São Judas, and I spent two years at Cielo, a Brazilian payments company. In the last stretch, from September to November 2026, I was a software development intern on the cancellations project team: Java 21 and 25 with Spring Boot, Mockito tests, an Oracle database and code reviews for my teammates.",
+      "Before that, on the Interchange & Fees team, I built Guru, an AI agent in Copilot Studio that the team uses in Teams, plus Python services that took manual work off the team. That's where I got hooked on AI you can audit: business rules live in tested code, the model decides when to call each tool, and every decision shows up in the history.",
     ],
   },
   education: {
@@ -46,9 +45,9 @@ const localized = {
     period: { pt: "2023 — Dez/2026 (previsto)", en: "2023 — Dec 2026 (expected)" },
   },
   statLabels: {
-    experience: { pt: "Anos de experiência", en: "Years of experience" },
+    experience: { pt: "Anos em pagamentos", en: "Years in payments" },
+    agentTests: { pt: "Testes no agente de IA", en: "Tests in the AI agent" },
     languages: { pt: "Idiomas", en: "Languages" },
-    certifications: { pt: "Certificações", en: "Certifications" },
     projects: { pt: "Projetos", en: "Projects" },
   },
 };
@@ -70,16 +69,16 @@ export function getProfile(locale: Locale) {
       period: tr(localized.education.period, locale),
     },
     languages: langs,
-    lookingFor: ["Full Stack", "Back-end", "Front-end"],
+    lookingFor: ["AI Engineer", "Full Stack", "Back-end"],
     // Contagens derivadas das listas para não saírem de sincronia com o conteúdo
     stats: [
       { value: "2+", label: label("experience") },
+      { value: "141", label: label("agentTests") },
       {
         value: String(langs.length),
         label: label("languages"),
         detail: langs.map((lang) => `${lang.name} (${lang.level.toLowerCase()})`).join(", "),
       },
-      { value: String(certifications.length), label: label("certifications") },
       { value: String(projects.length), label: label("projects") },
     ] as { value: string; label: string; detail?: string }[],
   };

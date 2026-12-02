@@ -4,12 +4,14 @@ import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Bot,
+  Dumbbell,
   ExternalLink,
   HeartPulse,
   Landmark,
   LayoutTemplate,
-  Leaf,
   LucideIcon,
+  Search,
+  Server,
   ShoppingCart,
 } from "lucide-react";
 import { getProjects, type Project } from "@/data/projects";
@@ -23,8 +25,10 @@ import ProjectPreview from "./ui/ProjectPreview";
 
 const iconMap: Record<Project["icon"], LucideIcon> = {
   "heart-pulse": HeartPulse,
-  leaf: Leaf,
   bot: Bot,
+  dumbbell: Dumbbell,
+  search: Search,
+  server: Server,
   layout: LayoutTemplate,
   landmark: Landmark,
   "shopping-cart": ShoppingCart,
@@ -34,7 +38,9 @@ const colorMap: Record<Project["icon"], string> = {
   "shopping-cart": "bg-sky-500/10 text-sky-600 dark:text-sky-400",
   landmark: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   "heart-pulse": "bg-rose-500/10 text-rose-600 dark:text-rose-400",
-  leaf: "bg-green-500/10 text-green-600 dark:text-green-400",
+  dumbbell: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  search: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+  server: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
   bot: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   layout: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
 };
@@ -44,7 +50,9 @@ const tintMap: Record<Project["icon"], string> = {
   "shopping-cart": "#0ea5e9",
   landmark: "#f59e0b",
   "heart-pulse": "#f43f5e",
-  leaf: "#22c55e",
+  dumbbell: "#10b981",
+  search: "#6366f1",
+  server: "#f97316",
   bot: "#8b5cf6",
   layout: "#3b82f6",
 };
@@ -71,6 +79,7 @@ export default function Projects({ locale }: { locale: Locale }) {
       status: proj.status,
       tags: proj.stack,
       result: proj.result,
+      steps: proj.steps,
       preview: (
         <ProjectPreview
           project={proj}

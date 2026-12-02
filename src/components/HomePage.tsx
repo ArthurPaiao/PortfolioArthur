@@ -27,9 +27,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
     email: `mailto:${profile.email}`,
     address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
     alumniOf: { "@type": "CollegeOrUniversity", name: profile.education.school },
-    worksFor: { "@type": "Organization", name: "Cielo" },
     knowsLanguage: profile.languages.map((lang) => lang.name),
-    knowsAbout: ["Java", "Spring Boot", "React", "Next.js", "TypeScript", "PostgreSQL", "Docker", "SQL"],
+    knowsAbout: ["AI agents", "LLMs", "RAG", "Python", "Java", "Spring Boot", "React", "Next.js", "TypeScript", "PostgreSQL", "Docker", "SQL"],
     sameAs: [profile.github, profile.linkedin],
   };
 

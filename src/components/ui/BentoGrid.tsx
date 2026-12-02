@@ -23,6 +23,8 @@ export interface BentoItem {
   tags?: string[];
   meta?: string;
   result?: string;
+  /** Passo a passo curto do projeto, mostrado como lista numerada. */
+  steps?: string[];
   /** Renderizada no topo do card (ou ao lado, nos cards largos em telas grandes). */
   preview?: ReactNode;
   links?: BentoLink[];
@@ -102,6 +104,19 @@ export function BentoCard({ item, index }: { item: BentoItem; index: number }) {
 
         <h3 className="font-pixel text-fg text-xl leading-snug">{item.title}</h3>
         <p className="mt-2 text-sm text-muted leading-relaxed flex-grow">{item.description}</p>
+
+        {item.steps && item.steps.length > 0 && (
+          <ol className="mt-4 grid gap-2">
+            {item.steps.map((step, i) => (
+              <li key={step} className="flex items-start gap-2.5 text-sm text-muted">
+                <span className="font-pixel text-xs text-accent shrink-0 w-5 h-5 flex items-center justify-center bg-surface-2">
+                  {i + 1}
+                </span>
+                <span className="leading-snug">{step}</span>
+              </li>
+            ))}
+          </ol>
+        )}
 
         {item.result && (
           <div className="mt-4 inline-flex items-center gap-2 font-pixel text-sm text-gold">

@@ -3,13 +3,13 @@ import type { Locale } from "./locales";
 
 const pt = {
   meta: {
-    title: "Arthur Gomes Paião | Desenvolvedor Full Stack",
+    title: "Arthur Gomes Paião | AI Engineer e Desenvolvedor Full Stack",
     description:
-      "Portfólio de Arthur Gomes Paião — Desenvolvedor Full Stack e estagiário de Engenharia de Software na Cielo. Java, Spring Boot, React, Next.js e TypeScript. Formação prevista para dez/2026.",
-    ogDescription: "Desenvolvedor Full Stack e Engenheiro de Software. Java, Spring Boot, React, Next.js e TypeScript.",
-    twitterDescription: "Desenvolvedor Full Stack e Engenheiro de Software.",
+      "Portfólio de Arthur Gomes Paião — AI Engineer e Desenvolvedor Full Stack. Agentes de IA com LLMs e tool calling em Python, back-end em Java e Spring Boot e front-end em React e TypeScript. Formação em Engenharia de Software em dez/2026.",
+    ogDescription: "AI Engineer e Desenvolvedor Full Stack. Python, LLMs, Java, Spring Boot, React e TypeScript.",
+    twitterDescription: "AI Engineer e Desenvolvedor Full Stack.",
     applicationName: "Portfólio Arthur Paião",
-    keywords: ["Desenvolvedor Full Stack", "Engenharia de Software", "Portfólio", "São Paulo"],
+    keywords: ["AI Engineer", "Engenheiro de IA", "Desenvolvedor Full Stack", "Engenharia de Software", "Portfólio", "São Paulo"],
   },
   nav: {
     links: {
@@ -27,8 +27,8 @@ const pt = {
   },
   theme: { label: "Alternar entre dia e noite", title: "Alternar dia/noite" },
   hero: {
-    headline: "Construindo software de",
-    headlineAccent: "ponta a ponta.",
+    headline: "Do código ao",
+    headlineAccent: "agente.",
     downloadCv: "▶ Baixar currículo",
     talk: "Vamos conversar",
     dialogTitle: "Sistema",
@@ -60,7 +60,7 @@ const pt = {
     eyebrow: "Experiência",
     flavor: "log de missões",
     title: "Trajetória",
-    description: "Dois anos evoluindo de automação de processos para engenharia de software em produção.",
+    description: "Dois anos na Cielo, de agentes de IA e serviços em Python ao back-end Java em produção.",
     active: "Missão ativa",
     done: "Concluída",
   },
@@ -69,7 +69,7 @@ const pt = {
     flavor: "seleção de fases",
     title: "O que já construí",
     description:
-      "De desafios técnicos a produtos em desenvolvimento: back-end robusto, testes de verdade e interfaces cuidadas.",
+      "Agentes de IA, sistemas full stack e apps no ar, sempre com testes de verdade.",
     level: (n: number) => `Fase ${n}`,
     code: "Código",
     live: "Ver online",
@@ -83,7 +83,7 @@ const pt = {
     eyebrow: "Competências",
     flavor: "inventário",
     title: "O que eu entrego",
-    description: "Do banco de dados à interface, com resultado medido sempre que possível.",
+    description: "Do modelo de linguagem ao banco de dados e à interface, com resultado medido sempre que possível.",
     inventory: "Inventário",
     items: (n: number) => `${n} itens`,
   },
@@ -97,7 +97,7 @@ const pt = {
     eyebrow: "Contato",
     flavor: "ponto de save",
     title: "Vamos conversar?",
-    description: "Aberto a oportunidades como Desenvolvedor Full Stack, Back-end ou Front-end.",
+    description: "Aberto a oportunidades como AI Engineer, Desenvolvedor Full Stack ou Back-end.",
     save: "Salvar progresso",
     name: "Nome",
     namePlaceholder: "Seu nome",
@@ -116,13 +116,13 @@ export type Dictionary = typeof pt;
 
 const en: Dictionary = {
   meta: {
-    title: "Arthur Gomes Paião | Full Stack Developer",
+    title: "Arthur Gomes Paião | AI Engineer and Full Stack Developer",
     description:
-      "Portfolio of Arthur Gomes Paião — Full Stack Developer and Software Engineering intern at Cielo. Java, Spring Boot, React, Next.js and TypeScript. Graduating in Dec 2026.",
-    ogDescription: "Full Stack Developer and Software Engineer. Java, Spring Boot, React, Next.js and TypeScript.",
-    twitterDescription: "Full Stack Developer and Software Engineer.",
+      "Portfolio of Arthur Gomes Paião — AI Engineer and Full Stack Developer. AI agents with LLMs and tool calling in Python, Java and Spring Boot on the back end, React and TypeScript on the front end. Graduating in Software Engineering in Dec 2026.",
+    ogDescription: "AI Engineer and Full Stack Developer. Python, LLMs, Java, Spring Boot, React and TypeScript.",
+    twitterDescription: "AI Engineer and Full Stack Developer.",
     applicationName: "Arthur Paião Portfolio",
-    keywords: ["Full Stack Developer", "Software Engineering", "Portfolio", "São Paulo", "Brazil"],
+    keywords: ["AI Engineer", "Full Stack Developer", "Software Engineering", "Portfolio", "São Paulo", "Brazil"],
   },
   nav: {
     links: {
@@ -140,8 +140,8 @@ const en: Dictionary = {
   },
   theme: { label: "Toggle between day and night", title: "Toggle day/night" },
   hero: {
-    headline: "Building software",
-    headlineAccent: "end to end.",
+    headline: "From code to",
+    headlineAccent: "agent.",
     downloadCv: "▶ Download résumé (PT)",
     talk: "Let's talk",
     dialogTitle: "System",
@@ -173,7 +173,7 @@ const en: Dictionary = {
     eyebrow: "Experience",
     flavor: "quest log",
     title: "Career path",
-    description: "Two years growing from process automation into production software engineering.",
+    description: "Two years at Cielo, from AI agents and Python services to a production Java back end.",
     active: "Active quest",
     done: "Completed",
   },
@@ -182,7 +182,7 @@ const en: Dictionary = {
     flavor: "level select",
     title: "What I've built",
     description:
-      "From technical challenges to products in progress: solid back ends, real tests and carefully crafted interfaces.",
+      "AI agents, full stack systems and live apps, always with real tests.",
     level: (n: number) => `Level ${n}`,
     code: "Code",
     live: "Live demo",
@@ -196,7 +196,7 @@ const en: Dictionary = {
     eyebrow: "Skills",
     flavor: "inventory",
     title: "What I deliver",
-    description: "From the database to the interface, with measured results whenever possible.",
+    description: "From the language model to the database and the interface, with measured results whenever possible.",
     inventory: "Inventory",
     items: (n: number) => `${n} items`,
   },
@@ -210,7 +210,7 @@ const en: Dictionary = {
     eyebrow: "Contact",
     flavor: "save point",
     title: "Let's talk",
-    description: "Open to opportunities as a Full Stack, Back-end or Front-end Developer.",
+    description: "Open to opportunities as an AI Engineer, Full Stack Developer or Back-end Developer.",
     save: "Save progress",
     name: "Name",
     namePlaceholder: "Your name",

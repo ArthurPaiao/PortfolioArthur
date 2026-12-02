@@ -10,70 +10,77 @@ export type ExperienceItem = {
   stack?: string[];
 };
 
-type ExperienceData = Omit<ExperienceItem, "role" | "period" | "bullets"> & {
+type ExperienceData = Omit<ExperienceItem, "role" | "period" | "bullets" | "stack"> & {
   role: Localized;
   period: Localized;
+  stack?: (string | Localized)[];
   bullets: { text: Localized; highlight?: string | Localized }[];
 };
 
 export const experience: ExperienceData[] = [
   {
     role: {
-      pt: "Estagiário de Engenharia de Software — Cancelamento",
-      en: "Software Engineering Intern — Cancellations",
+      pt: "Estagiário em Desenvolvimento de Software Java — Cancelamento",
+      en: "Java Software Development Intern — Cancellations",
     },
     company: "Cielo",
-    period: { pt: "Set/2026 — Atual", en: "Sep 2026 — Present" },
-    current: true,
+    period: { pt: "Set/2026 — Nov/2026", en: "Sep 2026 — Nov 2026" },
     bullets: [
       {
         text: {
-          pt: "Apoio na migração da aplicação de Java 21 para Java 25, atualizando dependências e garantindo a compatibilidade do código.",
-          en: "Helping migrate the application from Java 21 to Java 25, updating dependencies and keeping the code compatible.",
+          pt: "Mantive o código do projeto de cancelamento em Java 21 e 25 com Spring Boot: revisão de código, remoção de classes sem uso e atualização de dependências.",
+          en: "Maintained the cancellations project code in Java 21 and 25 with Spring Boot: code reviews, removal of unused classes and dependency updates.",
         },
-        highlight: "Java 21 → 25",
+        highlight: "Java 21 · 25",
       },
       {
         text: {
-          pt: "Refatoração e redução de dívida técnica, com remoção de classes e dependências obsoletas.",
-          en: "Refactoring and paying down technical debt by removing obsolete classes and dependencies.",
+          pt: "Escrevi testes unitários com Mockito no padrão AAA e apliquei SOLID nas refatorações.",
+          en: "Wrote unit tests with Mockito following the AAA pattern and applied SOLID in refactorings.",
         },
       },
       {
         text: {
-          pt: "Escrita de testes automatizados e participação ativa nos code reviews do time.",
-          en: "Writing automated tests and taking an active part in the team's code reviews.",
+          pt: "Trabalhei no back-end de uma API REST bancária sobre Oracle, cobrindo o fluxo completo do dinheiro.",
+          en: "Worked on the back end of a banking REST API on Oracle, covering the full flow of money.",
         },
       },
     ],
-    stack: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Material UI", "Docker"],
+    stack: ["Java", "Spring Boot", "Mockito", "Oracle", { pt: "APIs REST", en: "REST APIs" }, "Angular"],
   },
   {
     role: { pt: "Estagiário — Intercâmbio e Fee", en: "Intern — Interchange & Fees" },
     company: "Cielo",
-    period: { pt: "Nov/2025 — Set/2026", en: "Nov 2025 — Sep 2026" },
+    period: { pt: "Nov/2025 — Ago/2026", en: "Nov 2025 — Aug 2026" },
     bullets: [
       {
         text: {
-          pt: "Desenvolvimento de scripts em Python que automatizaram a produção de materiais para a ABECS, eliminando retrabalho manual da equipe.",
-          en: "Built Python scripts that automated the production of materials for ABECS, eliminating the team's manual rework.",
+          pt: "Construí o Guru, agente de IA em Copilot Studio integrado ao Teams e ao SharePoint, em produção no time.",
+          en: "Built Guru, an AI agent in Copilot Studio integrated with Teams and SharePoint, in production on the team.",
+        },
+        highlight: { pt: "Agente de IA", en: "AI agent" },
+      },
+      {
+        text: {
+          pt: "Criei um serviço em Python que consulta CNPJs inativos por API e alimenta o motor do MCC Fit.",
+          en: "Built a Python service that checks inactive company IDs (CNPJ) through an API and feeds the MCC Fit engine.",
+        },
+      },
+      {
+        text: {
+          pt: "Automatizei em Python a produção de materiais para a ABECS.",
+          en: "Automated the production of materials for ABECS with Python.",
         },
         highlight: { pt: "-40% tempo", en: "-40% time" },
       },
       {
         text: {
-          pt: "Criação de consultas SQL para cruzar dados de subadquirentes e detectar inconsistências, resultando em recuperação de valores.",
-          en: "Wrote SQL queries to cross-check sub-acquirer data and detect inconsistencies, which led to recovered amounts.",
-        },
-      },
-      {
-        text: {
-          pt: "Apoio na migração de bases de dados para o Databricks e na extração via AWS (Athena), com integração ao Power BI.",
-          en: "Supported the migration of databases to Databricks and data extraction via AWS (Athena), integrated with Power BI.",
+          pt: "Escrevi a consulta SQL que mapeou lacunas entre subadquirentes e levou à recuperação de valores.",
+          en: "Wrote the SQL query that mapped gaps between sub-acquirers and led to recovered amounts.",
         },
       },
     ],
-    stack: ["Python", "SQL", "Databricks", "AWS"],
+    stack: ["Python", "Copilot Studio", "SQL", "AWS"],
   },
   {
     role: { pt: "Estagiário — Relacionamento com Bandeiras", en: "Intern — Card Network Relations" },
@@ -82,26 +89,20 @@ export const experience: ExperienceData[] = [
     bullets: [
       {
         text: {
-          pt: "Desenvolvimento de um bot em Power Automate integrado ao Outlook, automatizando a distribuição de boletins informativos.",
-          en: "Built a Power Automate bot integrated with Outlook that automated the distribution of newsletters.",
+          pt: "Criei um bot em Power Automate integrado ao Outlook que acabou com a distribuição manual de boletins.",
+          en: "Built a Power Automate bot integrated with Outlook that ended the manual distribution of newsletters.",
         },
         highlight: { pt: "-10h/semana", en: "-10h/week" },
       },
       {
         text: {
-          pt: "Reengenharia de 2 processos obsoletos com soluções low-code, melhorando a comunicação com stakeholders.",
-          en: "Redesigned 2 outdated processes with low-code solutions, improving communication with stakeholders.",
+          pt: "Troquei 2 processos obsoletos por soluções low-code.",
+          en: "Replaced 2 outdated processes with low-code solutions.",
         },
         highlight: { pt: "-25% tempo", en: "-25% time" },
       },
-      {
-        text: {
-          pt: "Construção de dashboards em Power BI para monitorar 3 KPIs da área em tempo real.",
-          en: "Built Power BI dashboards to track 3 of the team's KPIs in real time.",
-        },
-      },
     ],
-    stack: ["Power Automate", "Low-code", "Power BI"],
+    stack: ["Power Automate", "Low-code"],
   },
   {
     role: { pt: "Jovem Aprendiz — Talent Acquisition", en: "Apprentice — Talent Acquisition" },
@@ -110,17 +111,17 @@ export const experience: ExperienceData[] = [
     bullets: [
       {
         text: {
-          pt: "Automatização de planilhas e processos manuais no Excel.",
-          en: "Automated spreadsheets and manual processes in Excel.",
+          pt: "Apoiei de ponta a ponta o programa de estágio no ciclo que contratou 40 estagiários.",
+          en: "Supported the internship program end to end in the cycle that hired 40 interns.",
         },
-        highlight: { pt: "-50% tempo", en: "-50% time" },
+        highlight: { pt: "40 contratados", en: "40 hires" },
       },
       {
         text: {
-          pt: "Apoio de ponta a ponta no programa de estágio, contribuindo para a contratação de estagiários no ciclo.",
-          en: "Supported the internship program end to end, contributing to the hiring of the cycle's interns.",
+          pt: "Automatizei planilhas e processos manuais no Excel.",
+          en: "Automated spreadsheets and manual processes in Excel.",
         },
-        highlight: { pt: "40 contratados", en: "40 hires" },
+        highlight: { pt: "-50% tempo", en: "-50% time" },
       },
     ],
   },
@@ -131,6 +132,7 @@ export function getExperience(locale: Locale): ExperienceItem[] {
     ...job,
     role: tr(job.role, locale),
     period: tr(job.period, locale),
+    stack: job.stack?.map((item) => tr(item, locale)),
     bullets: job.bullets.map((b) => ({
       text: tr(b.text, locale),
       highlight: b.highlight && tr(b.highlight, locale),

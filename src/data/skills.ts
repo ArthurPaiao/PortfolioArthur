@@ -2,7 +2,7 @@ import { tr, type Locale, type Localized } from "@/i18n/locales";
 
 export type SkillGroup = {
   title: string;
-  icon: "code" | "monitor" | "server" | "database" | "git-branch";
+  icon: "bot" | "code" | "monitor" | "server" | "database" | "git-branch";
   items: string[];
 };
 
@@ -11,7 +11,7 @@ export type SkillHighlight = {
   description: string;
   result: string;
   tags: string[];
-  icon: "server" | "monitor" | "zap" | "database";
+  icon: "bot" | "server" | "monitor" | "flask";
 };
 
 // Nomes de tecnologia ficam iguais; só termos em português ganham tradução
@@ -19,14 +19,28 @@ type Item = string | Localized;
 
 const skillGroupData: { title: string | Localized; icon: SkillGroup["icon"]; items: Item[] }[] = [
   {
+    title: { pt: "IA & LLMs", en: "AI & LLMs" },
+    icon: "bot",
+    items: [
+      "LLMs",
+      "Tool calling",
+      "RAG",
+      { pt: "Agentes de IA", en: "AI agents" },
+      { pt: "Engenharia de prompt", en: "Prompt engineering" },
+      "Gemini API",
+      "BM25",
+      "Copilot Studio",
+    ],
+  },
+  {
     title: { pt: "Linguagens", en: "Languages" },
     icon: "code",
-    items: ["Java", "TypeScript", "JavaScript", "Python", "SQL"],
+    items: ["Python", "Java", "TypeScript", "JavaScript", "SQL"],
   },
   {
     title: "Front-end",
     icon: "monitor",
-    items: ["React", "Next.js", "Vite", "Material UI", "Tailwind CSS", "Framer Motion", "HTML", "CSS"],
+    items: ["React", "Next.js", "Angular", "Vite", "Material UI", "Tailwind CSS", "Framer Motion", "HTML", "CSS"],
   },
   {
     title: "Back-end",
@@ -35,6 +49,7 @@ const skillGroupData: { title: string | Localized; icon: SkillGroup["icon"]; ite
       "Spring Boot",
       "JPA/Hibernate",
       "Node.js",
+      "NestJS",
       "Fastify",
       "Zod",
       { pt: "APIs REST", en: "REST APIs" },
@@ -45,7 +60,7 @@ const skillGroupData: { title: string | Localized; icon: SkillGroup["icon"]; ite
   {
     title: { pt: "Banco de Dados & Cloud", en: "Databases & Cloud" },
     icon: "database",
-    items: ["PostgreSQL", "SQL Server", "Flyway", "Docker", "AWS (Athena)", "Databricks"],
+    items: ["PostgreSQL", "Oracle", "Supabase", "Flyway", "Docker", "AWS", "GitHub Actions", "Vercel"],
   },
   {
     title: { pt: "Engenharia & Práticas", en: "Engineering & Practices" },
@@ -56,6 +71,8 @@ const skillGroupData: { title: string | Localized; icon: SkillGroup["icon"]; ite
       { pt: "Refatoração", en: "Refactoring" },
       { pt: "Testes automatizados", en: "Automated testing" },
       "JUnit",
+      "Mockito",
+      "pytest",
       "Testcontainers",
       "Vitest",
       { pt: "POO", en: "OOP" },
@@ -72,14 +89,27 @@ const skillHighlightData: (Omit<SkillHighlight, "title" | "description" | "resul
   result: Localized;
 })[] = [
   {
-    title: "Back-end & APIs",
+    title: { pt: "Agentes de IA", en: "AI Agents" },
     description: {
-      pt: "APIs REST com Spring Boot e JPA, autenticação via JWT/OAuth2 e aplicações containerizadas com Docker.",
-      en: "REST APIs with Spring Boot and JPA, JWT/OAuth2 authentication and containerized applications with Docker.",
+      pt: "Agentes que chamam ferramentas de verdade, com regra de negócio em código testado e busca em documentos para responder com fonte.",
+      en: "Agents that call real tools, with business rules in tested code and document search so answers come with a source.",
     },
     result: {
-      pt: "Arquitetura em camadas e orientação a objetos",
-      en: "Layered architecture and object-oriented design",
+      pt: "141 testes no agente de atendimento",
+      en: "141 tests in the customer service agent",
+    },
+    tags: ["Python", "LLMs", "Tool calling", "RAG"],
+    icon: "bot",
+  },
+  {
+    title: "Back-end & APIs",
+    description: {
+      pt: "APIs REST com Spring Boot e JPA, autenticação via JWT/OAuth2, filas e aplicações em contêiner com Docker.",
+      en: "REST APIs with Spring Boot and JPA, JWT/OAuth2 authentication, queues and containerized applications with Docker.",
+    },
+    result: {
+      pt: "Dois anos em pagamentos na Cielo",
+      en: "Two years in payments at Cielo",
     },
     tags: ["Java", "Spring Boot", "Docker"],
     icon: "server",
@@ -95,30 +125,17 @@ const skillHighlightData: (Omit<SkillHighlight, "title" | "description" | "resul
     icon: "monitor",
   },
   {
-    title: { pt: "Automação & Scripts", en: "Automation & Scripts" },
+    title: { pt: "Testes & Qualidade", en: "Testing & Quality" },
     description: {
-      pt: "Scripts e integrações que eliminam trabalho manual e conectam sistemas.",
-      en: "Scripts and integrations that eliminate manual work and connect systems.",
+      pt: "Testes de unidade e integração desde o começo, revisão de código e refatoração com SOLID.",
+      en: "Unit and integration tests from day one, code review and refactoring with SOLID.",
     },
     result: {
-      pt: "-40% no tempo de elaboração de materiais (Cielo)",
-      en: "-40% time to produce materials (Cielo)",
+      pt: "152 testes no SRM Credit Engine",
+      en: "152 tests in the SRM Credit Engine",
     },
-    tags: ["Python", "SQL"],
-    icon: "zap",
-  },
-  {
-    title: { pt: "Dados & Integrações", en: "Data & Integrations" },
-    description: {
-      pt: "Modelagem e consultas SQL, migração de bases para Databricks e extração via AWS, integrando back-end e análise.",
-      en: "SQL modeling and queries, database migration to Databricks and extraction via AWS, bridging back end and analytics.",
-    },
-    result: {
-      pt: "Bases integradas entre Databricks, AWS e Power BI",
-      en: "Data integrated across Databricks, AWS and Power BI",
-    },
-    tags: ["SQL", "Databricks", "AWS"],
-    icon: "database",
+    tags: ["JUnit", "Mockito", "Vitest"],
+    icon: "flask",
   },
 ];
 
