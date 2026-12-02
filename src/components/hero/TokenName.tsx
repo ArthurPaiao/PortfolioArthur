@@ -163,7 +163,7 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
         if (!c.faint) {
           locked++;
           // Ladrilho apagado atrás de cada token: dá corpo à letra sem perder a textura
-          ctx.globalAlpha = 0.09;
+          ctx.globalAlpha = 0.15;
           ctx.fillStyle = colors[c.color === 0 ? 0 : c.color];
           ctx.fillRect(c.x - tile / 2, c.y - tile / 2, tile, tile);
         }
