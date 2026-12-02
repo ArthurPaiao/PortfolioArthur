@@ -5,48 +5,49 @@
 
 /*
  * Tokens semânticos: cada tema redefine as variáveis e os componentes só usam os nomes.
- * Papel quente com tinta escura, laranja-brasa como cor principal e verde-água como segunda cor
- * (chamadas de ferramenta, dados). As áreas "palco" (topo e contato) são sempre escuras.
+ * Paleta "Grafite e Índigo": cinzas frios com tinta quase preta, índigo como cor principal e
+ * ciano como segunda cor (chamadas de ferramenta, dados). O token --teal guarda essa segunda cor.
+ * As áreas "palco" (topo e contato) são sempre escuras.
  */
 :root,
 [data-theme="light"] {
-  --bg: #f6f1e7;
-  --bg-alt: #eee5d5;
-  --surface: #fffcf6;
-  --surface-2: #f1e9dc;
-  --line: #e2d7c5;
-  --line-strong: #cbbca3;
-  --fg: #1c1915;
-  --muted: #4d463c;
-  --subtle: #6f6555;
-  --accent: #c2410c;
-  --accent-strong: #9a3412;
-  --accent-soft: rgba(194, 65, 12, 0.1);
+  --bg: #f6f7f9;
+  --bg-alt: #eef0f4;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --line: #e3e6ec;
+  --line-strong: #c9ceda;
+  --fg: #12151c;
+  --muted: #4a5161;
+  --subtle: #6b7385;
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
   --accent-fg: #ffffff;
-  --teal: #0f766e;
-  --teal-soft: rgba(15, 118, 110, 0.1);
-  --glow: rgba(194, 65, 12, 0.1);
+  --teal: #0e7490;
+  --teal-soft: rgba(14, 116, 144, 0.1);
+  --glow: rgba(79, 70, 229, 0.1);
   --danger: #b42318;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #12100d;
-  --bg-alt: #181512;
-  --surface: #1c1915;
-  --surface-2: #25211b;
-  --line: #2e2922;
-  --line-strong: #453d32;
-  --fg: #f3ece0;
-  --muted: #c4b8a4;
-  --subtle: #978b77;
-  --accent: #fb8a4e;
-  --accent-strong: #fdba8c;
-  --accent-soft: rgba(251, 138, 78, 0.12);
-  --accent-fg: #1c0d04;
-  --teal: #5eead4;
-  --teal-soft: rgba(94, 234, 212, 0.1);
-  --glow: rgba(251, 138, 78, 0.12);
+  --bg: #0b0d12;
+  --bg-alt: #0f1218;
+  --surface: #141821;
+  --surface-2: #1b2030;
+  --line: #262c3a;
+  --line-strong: #3a4256;
+  --fg: #e6e8ee;
+  --muted: #b4bccb;
+  --subtle: #8a93a6;
+  --accent: #818cf8;
+  --accent-strong: #a5b4fc;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --accent-fg: #0b0d12;
+  --teal: #22d3ee;
+  --teal-soft: rgba(34, 211, 238, 0.1);
+  --glow: rgba(129, 140, 248, 0.14);
   --danger: #f97066;
   color-scheme: dark;
 }
@@ -54,22 +55,22 @@
 /* Palco: topo e contato. Redefine os mesmos nomes, então tudo dentro se adapta sozinho.
    O fundo fica por conta de bg-bg no elemento, para o navbar poder ficar transparente. */
 .stage {
-  --bg: #17130f;
-  --bg-alt: #17130f;
-  --surface: #211c16;
-  --surface-2: #2c261e;
-  --line: #3a3229;
-  --line-strong: #54493b;
-  --fg: #f6efe3;
-  --muted: #cdbfaa;
-  --subtle: #a1937d;
-  --accent: #ff8a4c;
-  --accent-strong: #ffb48a;
-  --accent-soft: rgba(255, 138, 76, 0.14);
-  --accent-fg: #1c0d04;
-  --teal: #5eead4;
-  --teal-soft: rgba(94, 234, 212, 0.12);
-  --glow: rgba(255, 138, 76, 0.16);
+  --bg: #0b0d12;
+  --bg-alt: #0b0d12;
+  --surface: #141821;
+  --surface-2: #1b2030;
+  --line: #262c3a;
+  --line-strong: #3a4256;
+  --fg: #e6e8ee;
+  --muted: #b4bccb;
+  --subtle: #8a93a6;
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-fg: #ffffff;
+  --teal: #22d3ee;
+  --teal-soft: rgba(34, 211, 238, 0.12);
+  --glow: rgba(99, 102, 241, 0.2);
   color-scheme: dark;
 }
 

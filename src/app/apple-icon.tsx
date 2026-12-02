@@ -22,7 +22,7 @@ export default function AppleIcon() {
         }}
       >
         AP
-        <div style={{ display: "flex", width: 16, height: 16, borderRadius: 8, background: "#34d399", marginLeft: 6, marginTop: 40 }} />
+        <div style={{ display: "flex", width: 16, height: 16, borderRadius: 8, background: "#818cf8", marginLeft: 6, marginTop: 40 }} />
       </div>
     ),
     size

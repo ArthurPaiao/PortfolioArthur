@@ -52,7 +52,7 @@ export function renderOgImage(locale: Locale) {
             AP
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 24, color: "#b3b3ad" }}>
-            <div style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: "#34d399" }} />
+            <div style={{ display: "flex", width: 12, height: 12, borderRadius: 6, background: "#818cf8" }} />
             {profile.currentPosition}
           </div>
         </div>
@@ -84,7 +84,7 @@ export function renderOgImage(locale: Locale) {
           </div>
         </div>
 
-        <div style={{ display: "flex", fontSize: 22, color: "#34d399" }}>{profile.siteUrl.replace(/^https?:\/\//, "")}</div>
+        <div style={{ display: "flex", fontSize: 22, color: "#818cf8" }}>{profile.siteUrl.replace(/^https?:\/\//, "")}</div>
       </div>
     ),
     ogSize

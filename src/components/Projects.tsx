@@ -112,7 +112,7 @@ function FeaturedProject({ project, t }: { project: Project; t: Labels }) {
 function ProjectCard({ project, t, index }: { project: Project; t: Labels; index: number }) {
   return (
     <Rise className="h-full" delay={(index % 2) * 0.08}>
-      <SpotlightCard className="group card h-full p-4 md:p-5 flex flex-col gap-5 hover:border-accent/40 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(60,30,10,0.45)]">
+      <SpotlightCard className="group card h-full p-4 md:p-5 flex flex-col gap-5 hover:border-accent/40 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,20,40,0.35)]">
         <ProjectPreview
           project={project}
           labels={previewLabels(project, t)}

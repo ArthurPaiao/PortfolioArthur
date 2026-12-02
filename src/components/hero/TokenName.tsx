@@ -58,7 +58,7 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
     let cellSize = 10;
     let width = 0;
     let height = 0;
-    let colors: [string, string, string, string] = ["#f6efe3", "#ff8a4c", "#5eead4", "#a1937d"];
+    let colors: [string, string, string, string] = ["#e6e8ee", "#6366f1", "#22d3ee", "#8a93a6"];
     let monoFamily = "monospace";
     let start = performance.now();
     let finished = reduced;

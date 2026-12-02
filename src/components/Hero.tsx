@@ -40,14 +40,14 @@ export default function Hero({ locale }: { locale: Locale }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(60rem 28rem at 18% 22%, rgba(255,138,76,0.13), transparent 70%), radial-gradient(40rem 24rem at 92% 80%, rgba(94,234,212,0.06), transparent 70%)",
+            "radial-gradient(60rem 28rem at 18% 22%, rgba(99,102,241,0.16), transparent 70%), radial-gradient(40rem 24rem at 92% 80%, rgba(34,211,238,0.06), transparent 70%)",
         }}
       />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{
-          backgroundImage: "radial-gradient(rgba(246,239,227,0.07) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(rgba(230,232,238,0.06) 1px, transparent 1px)",
           backgroundSize: "22px 22px",
           maskImage: "linear-gradient(to bottom, black, transparent 85%)",
         }}

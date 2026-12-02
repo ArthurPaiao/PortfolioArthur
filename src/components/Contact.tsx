@@ -58,7 +58,7 @@ export default function Contact({ locale }: { locale: Locale }) {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(50rem 26rem at 85% 0%, rgba(255,138,76,0.12), transparent 70%)" }}
+        style={{ background: "radial-gradient(50rem 26rem at 85% 0%, rgba(99,102,241,0.14), transparent 70%)" }}
       />
       <div className="relative max-w-5xl mx-auto px-6">
         <SectionHeader title={t.title} description={t.description} />
