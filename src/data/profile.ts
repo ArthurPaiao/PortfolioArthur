@@ -1,5 +1,4 @@
 import { tr, type Locale } from "@/i18n/locales";
-import { projects } from "./projects";
 
 // Dados que não mudam com o idioma (links, nome, URL do site)
 export const profile = {
@@ -44,17 +43,10 @@ const localized = {
     school: "Universidade São Judas Tadeu (USJT)",
     period: { pt: "2023 — Dez/2026 (previsto)", en: "2023 — Dec 2026 (expected)" },
   },
-  statLabels: {
-    experience: { pt: "Anos em pagamentos", en: "Years in payments" },
-    agentTests: { pt: "Testes no agente de IA", en: "Tests in the AI agent" },
-    languages: { pt: "Idiomas", en: "Languages" },
-    projects: { pt: "Projetos", en: "Projects" },
-  },
 };
 
 export function getProfile(locale: Locale) {
   const langs = languages.map((lang) => ({ name: tr(lang.name, locale), level: tr(lang.level, locale) }));
-  const label = (key: keyof typeof localized.statLabels) => tr(localized.statLabels[key], locale);
 
   return {
     ...profile,
@@ -70,16 +62,5 @@ export function getProfile(locale: Locale) {
     },
     languages: langs,
     lookingFor: ["AI Engineer", "Full Stack", "Back-end"],
-    // Contagens derivadas das listas para não saírem de sincronia com o conteúdo
-    stats: [
-      { value: "2+", label: label("experience") },
-      { value: "141", label: label("agentTests") },
-      {
-        value: String(langs.length),
-        label: label("languages"),
-        detail: langs.map((lang) => `${lang.name} (${lang.level.toLowerCase()})`).join(", "),
-      },
-      { value: String(projects.length), label: label("projects") },
-    ] as { value: string; label: string; detail?: string }[],
   };
 }

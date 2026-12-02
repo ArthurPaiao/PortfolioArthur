@@ -4,7 +4,6 @@ import { profile } from "@/data/profile";
 import type { Locale } from "@/i18n/locales";
 import { getDictionary, type Dictionary } from "@/i18n/ui";
 import { GithubIcon } from "./BrandIcons";
-import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import ProjectPreview from "./ui/ProjectPreview";
 
@@ -74,7 +73,7 @@ function Meta({ project }: { project: Project }) {
 // Estudo de caso grande: imagem, descrição e o passo a passo do projeto
 function FeaturedProject({ project, t }: { project: Project; t: Labels }) {
   return (
-    <Reveal>
+    <div>
       <article className="group card p-5 md:p-7 grid lg:grid-cols-[1.1fr_1fr] gap-8 items-start">
         <ProjectPreview
           project={project}
@@ -105,13 +104,13 @@ function FeaturedProject({ project, t }: { project: Project; t: Labels }) {
           <ProjectLinks project={project} t={t} />
         </div>
       </article>
-    </Reveal>
+    </div>
   );
 }
 
-function ProjectCard({ project, t, index }: { project: Project; t: Labels; index: number }) {
+function ProjectCard({ project, t }: { project: Project; t: Labels }) {
   return (
-    <Reveal delay={(index % 2) * 0.06} className="h-full">
+    <div className="h-full">
       <article className="group card h-full p-4 md:p-5 flex flex-col gap-5 transition-colors hover:border-line-strong">
         <ProjectPreview
           project={project}
@@ -126,7 +125,7 @@ function ProjectCard({ project, t, index }: { project: Project; t: Labels; index
         <Stack items={project.stack} />
         <ProjectLinks project={project} t={t} />
       </article>
-    </Reveal>
+    </div>
   );
 }
 
@@ -139,18 +138,18 @@ export default function Projects({ locale }: { locale: Locale }) {
   return (
     <section id="projetos" className="py-20 md:py-28">
       <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader index="03" eyebrow={t.eyebrow} title={t.title} description={t.description} />
+        <SectionHeader title={t.title} description={t.description} />
 
         <div className="space-y-6">
           {featured && <FeaturedProject project={featured} t={t} />}
           <div className="grid md:grid-cols-2 gap-6">
-            {rest.map((project, i) => (
-              <ProjectCard key={project.slug} project={project} t={t} index={i} />
+            {rest.map((project) => (
+              <ProjectCard key={project.slug} project={project} t={t} />
             ))}
           </div>
         </div>
 
-        <Reveal className="mt-10">
+        <div className="mt-10">
           <a
             href={profile.github}
             target="_blank"
@@ -164,7 +163,7 @@ export default function Projects({ locale }: { locale: Locale }) {
               className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

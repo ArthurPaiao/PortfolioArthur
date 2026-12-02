@@ -7,6 +7,11 @@
  * Tokens semânticos: cada tema redefine as variáveis e os componentes só usam os nomes.
  * Neutros quentes com um único acento verde; o verde escuro passa de 4.5:1 sobre o fundo claro.
  */
+:root {
+  /* Curvas de saída fortes: o movimento começa rápido e assenta devagar */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 :root,
 [data-theme="light"] {
   --bg: #fafaf9;
@@ -22,11 +27,6 @@
   --accent-soft: rgba(4, 120, 87, 0.08);
   --accent-fg: #ffffff;
   --danger: #b42318;
-  --code-bg: #111110;
-  --code-fg: #e8e8e4;
-  --code-muted: #8a8a84;
-  --code-accent: #6ee7b7;
-  --code-tool: #c4b5fd;
   color-scheme: light;
 }
 
@@ -44,11 +44,6 @@
   --accent-soft: rgba(52, 211, 153, 0.1);
   --accent-fg: #052e22;
   --danger: #f97066;
-  --code-bg: #0f0f0e;
-  --code-fg: #e8e8e4;
-  --code-muted: #7d7d77;
-  --code-accent: #6ee7b7;
-  --code-tool: #c4b5fd;
   color-scheme: dark;
 }
 
@@ -69,11 +64,6 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-fg: var(--accent-fg);
   --color-danger: var(--danger);
-  --color-code-bg: var(--code-bg);
-  --color-code-fg: var(--code-fg);
-  --color-code-muted: var(--code-muted);
-  --color-code-accent: var(--code-accent);
-  --color-code-tool: var(--code-tool);
 
   --animate-blink-caret: blink-caret 1s steps(1) infinite;
   --animate-pulse-dot: pulse-dot 2s ease-out infinite;
@@ -97,10 +87,10 @@
     border-radius: 0.5rem;
     font-size: 0.9375rem;
     font-weight: 500;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease-out);
   }
   .btn:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
   .btn-primary {
     background-color: var(--fg);
@@ -148,13 +138,41 @@
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
-  /* Rótulo em mono usado nos cabeçalhos de seção e metadados */
+  /* Rótulo pequeno de metadados (sem mono: mono fica para código e dados) */
   .label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 500;
     color: var(--subtle);
+  }
+
+  /* Perguntas do agente do topo */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 2rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    background-color: var(--surface);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease-out);
+  }
+  .chip:hover {
+    color: var(--fg);
+    border-color: var(--fg);
+  }
+  .chip:active {
+    transform: scale(0.97);
+  }
+  .chip-on {
+    color: var(--accent-fg);
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+  .chip-on:hover {
+    color: var(--accent-fg);
+    border-color: var(--accent);
   }
 }
 
@@ -190,6 +208,46 @@ body {
   color: var(--accent-fg);
 }
 
+/* Superfícies do navegador também seguem a paleta */
+html {
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+  scrollbar-color: var(--line-strong) var(--bg);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* Marca-texto que o agente do topo passa no título da seção para onde levou a pessoa */
+h2[data-agent-mark] > span {
+  background-image: linear-gradient(transparent 58%, color-mix(in oklab, var(--accent) 28%, transparent) 58%);
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: agent-mark 2.7s var(--ease-out) both;
+}
+
+h2:focus {
+  outline: none;
+}
+
+@keyframes agent-mark {
+  0% {
+    background-size: 0% 100%;
+    background-position: left;
+  }
+  25%,
+  75% {
+    background-size: 100% 100%;
+    background-position: left;
+  }
+  100% {
+    background-size: 0% 100%;
+    background-position: right;
+  }
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -199,6 +257,11 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  h2[data-agent-mark] > span {
+    animation: none !important;
+    background-size: 100% 100%;
   }
 }
 

@@ -3,7 +3,6 @@ import { getProfile } from "@/data/profile";
 import { getPersonal } from "@/data/personal";
 import type { Locale } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/ui";
-import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 
 // Junta nomes numa frase: "A, B e C" / "A, B and C"
@@ -63,10 +62,10 @@ export default function About({ locale }: { locale: Locale }) {
   return (
     <section id="sobre" className="py-20 md:py-28">
       <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader index="01" eyebrow={t.eyebrow} title={t.title} />
+        <SectionHeader title={t.title} />
 
         <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14">
-          <Reveal className="space-y-5 text-muted leading-relaxed text-[1.0625rem]">
+          <div className="space-y-5 text-muted leading-relaxed text-[1.0625rem]">
             {profile.about.map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
@@ -81,9 +80,9 @@ export default function About({ locale }: { locale: Locale }) {
                 {t.nextStep}: {personal.nextQuest.title.toLowerCase()}.
               </p>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1}>
+          <div>
             <dl className="card divide-y divide-line">
               {facts.map(({ icon: Icon, label, content }) => (
                 <div key={label} className="p-5 flex gap-4">
@@ -95,7 +94,7 @@ export default function About({ locale }: { locale: Locale }) {
                 </div>
               ))}
             </dl>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

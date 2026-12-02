@@ -6,7 +6,6 @@ import { getProfile, profile } from "@/data/profile";
 import type { Locale } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/ui";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -56,10 +55,10 @@ export default function Contact({ locale }: { locale: Locale }) {
   return (
     <section id="contato" className="py-20 md:py-28">
       <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader index="06" eyebrow={t.eyebrow} title={t.title} description={t.description} />
+        <SectionHeader title={t.title} description={t.description} />
 
         <div className="grid lg:grid-cols-[1fr_1.3fr] gap-8 lg:gap-12">
-          <Reveal className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             {channels.map(({ href, label, value, icon: Icon, external }) => (
               <a
                 key={label}
@@ -82,9 +81,9 @@ export default function Contact({ locale }: { locale: Locale }) {
               <MapPin className="w-4 h-4" />
               {location}
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1}>
+          <div>
             <form onSubmit={handleSubmit} className="card p-6 md:p-8 space-y-5">
               {/* Honeypot do Formspree: invisível para pessoas, bots que preenchem tudo são descartados */}
               <input
@@ -148,7 +147,7 @@ export default function Contact({ locale }: { locale: Locale }) {
                 )}
               </p>
             </form>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

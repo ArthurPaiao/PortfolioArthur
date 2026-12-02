@@ -89,6 +89,12 @@ export const experience: ExperienceData[] = [
     bullets: [
       {
         text: {
+          pt: "Construí os dashboards da área, que até então não tinha nenhum: os KPIs do time num lugar só, usados para apoiar as decisões.",
+          en: "Built the team's dashboards, which it didn't have before: the team's KPIs in one place, used to support decisions.",
+        },
+      },
+      {
+        text: {
           pt: "Criei um bot em Power Automate integrado ao Outlook que acabou com a distribuição manual de boletins.",
           en: "Built a Power Automate bot integrated with Outlook that ended the manual distribution of newsletters.",
         },

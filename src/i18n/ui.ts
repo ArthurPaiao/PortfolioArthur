@@ -28,21 +28,15 @@ const pt = {
   hero: {
     downloadCv: "Baixar currículo",
     viewProjects: "Ver projetos",
-    trace: {
-      title: "agente de atendimento",
-      file: "examples/01-promocao-e-pix.md",
-      user: "cliente",
-      tool: "ferramenta",
-      agent: "agente",
-      question: "Quanto custa o violão Crafter HT-100?",
-      answer:
-        "Está saindo por R$ 1.967,18, com 18% de desconto sobre R$ 2.399,00. Como já está em promoção, o desconto de PIX não acumula.",
-      note: "Trecho real do repositório. O preço e a regra do PIX vêm de código testado, não do prompt.",
-      replay: "Rodar de novo",
+    agent: {
+      title: "Pergunte ao meu agente",
+      subtitle: "Ele busca a resposta nos dados deste site.",
+      you: "Você perguntou",
+      goTo: "Ir para a seção",
+      pick: "Escolha uma pergunta",
     },
   },
   about: {
-    eyebrow: "Sobre",
     title: "Quem sou",
     education: "Formação",
     languages: "Idiomas",
@@ -52,14 +46,12 @@ const pt = {
     nextStep: "Próximo projeto pessoal",
   },
   experience: {
-    eyebrow: "Experiência",
     title: "Trajetória",
     description: "Dois anos na Cielo, de agentes de IA e serviços em Python ao back-end Java em produção.",
   },
   projects: {
-    eyebrow: "Projetos",
     title: "O que já construí",
-    description: "Agentes de IA, sistemas full stack e apps no ar, sempre com testes de verdade.",
+    description: "Agentes de IA, sistemas full stack e apps que estão no ar.",
     featured: "Destaque",
     howItWorks: "Como funciona",
     code: "Código",
@@ -70,17 +62,14 @@ const pt = {
     illustrativeAlt: (title: string) => `Prévia ilustrativa da interface do projeto ${title}`,
   },
   skills: {
-    eyebrow: "Competências",
     title: "O que eu entrego",
     description: "Do modelo de linguagem ao banco de dados e à interface, com resultado medido sempre que possível.",
     stack: "Stack",
   },
   certifications: {
-    eyebrow: "Certificações",
     title: "Cursos e certificados",
   },
   contact: {
-    eyebrow: "Contato",
     title: "Vamos conversar?",
     description: "Aberto a oportunidades como AI Engineer, Desenvolvedor Full Stack ou Back-end.",
     formTitle: "Mande uma mensagem",
@@ -126,21 +115,15 @@ const en: Dictionary = {
   hero: {
     downloadCv: "Download résumé (PT)",
     viewProjects: "See projects",
-    trace: {
-      title: "customer service agent",
-      file: "examples/01-promocao-e-pix.md",
-      user: "customer",
-      tool: "tool",
-      agent: "agent",
-      question: "How much is the Crafter HT-100 guitar?",
-      answer:
-        "It's R$ 1,967.18, 18% off the R$ 2,399.00 list price. Since it's already on sale, the PIX discount doesn't stack.",
-      note: "A real run from the repository, translated from Portuguese. The price and the PIX rule come from tested code, not from the prompt.",
-      replay: "Run again",
+    agent: {
+      title: "Ask my agent",
+      subtitle: "It looks the answer up in this site's data.",
+      you: "You asked",
+      goTo: "Go to section",
+      pick: "Pick a question",
     },
   },
   about: {
-    eyebrow: "About",
     title: "Who I am",
     education: "Education",
     languages: "Languages",
@@ -150,14 +133,12 @@ const en: Dictionary = {
     nextStep: "Next personal project",
   },
   experience: {
-    eyebrow: "Experience",
     title: "Career path",
     description: "Two years at Cielo, from AI agents and Python services to a production Java back end.",
   },
   projects: {
-    eyebrow: "Projects",
     title: "What I've built",
-    description: "AI agents, full stack systems and live apps, always with real tests.",
+    description: "AI agents, full stack systems and apps that are live.",
     featured: "Featured",
     howItWorks: "How it works",
     code: "Code",
@@ -168,17 +149,14 @@ const en: Dictionary = {
     illustrativeAlt: (title: string) => `Illustrative preview of the ${title} interface`,
   },
   skills: {
-    eyebrow: "Skills",
     title: "What I deliver",
     description: "From the language model to the database and the interface, with measured results whenever possible.",
     stack: "Stack",
   },
   certifications: {
-    eyebrow: "Certifications",
     title: "Courses and certificates",
   },
   contact: {
-    eyebrow: "Contact",
     title: "Let's talk",
     description: "Open to opportunities as an AI Engineer, Full Stack Developer or Back-end Developer.",
     formTitle: "Send a message",

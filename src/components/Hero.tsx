@@ -6,8 +6,8 @@ import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { getProfile } from "@/data/profile";
 import type { Locale } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/ui";
-import AnimatedCounter from "./AnimatedCounter";
-import AgentTrace from "./hero/AgentTrace";
+import AskAgent from "./hero/AskAgent";
+import { getAgentQuestions } from "@/data/agent";
 
 const container = {
   hidden: {},
@@ -30,19 +30,8 @@ export default function Hero({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <section id="inicio" className="relative overflow-hidden">
-      {/* Grade de fundo que some nas bordas */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
-
-      <div className="max-w-5xl mx-auto px-6 pt-32 md:pt-40 pb-16 md:pb-20">
+    <section id="inicio">
+      <div className="max-w-5xl mx-auto px-6 pt-32 md:pt-40 pb-20 md:pb-24">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-12 items-center">
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.p
@@ -107,21 +96,10 @@ export default function Hero({ locale }: { locale: Locale }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25, ease: [0.23, 1, 0.32, 1] }}
           >
-            <AgentTrace labels={t.trace} />
+            <AskAgent questions={getAgentQuestions(locale)} labels={t.agent} />
           </motion.div>
         </div>
 
-        <dl className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-4 gap-px rounded-xl border border-line bg-line overflow-hidden">
-          {profile.stats.map((stat) => (
-            <div key={stat.label} className="bg-bg p-5">
-              <dt className="label">{stat.label}</dt>
-              <dd className="mt-2 text-3xl font-semibold tracking-tight text-fg tabular-nums">
-                <AnimatedCounter value={stat.value} />
-              </dd>
-              {stat.detail && <dd className="mt-1 text-xs text-subtle leading-snug">{stat.detail}</dd>}
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

@@ -2,7 +2,6 @@ import { Bot, FlaskConical, Monitor, Server, type LucideIcon } from "lucide-reac
 import { getSkillGroups, getSkillHighlights, type SkillHighlight } from "@/data/skills";
 import type { Locale } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/ui";
-import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 
 const highlightIcons: Record<SkillHighlight["icon"], LucideIcon> = {
@@ -20,23 +19,23 @@ export default function Skills({ locale }: { locale: Locale }) {
   return (
     <section id="competencias" className="py-20 md:py-28">
       <div className="max-w-5xl mx-auto px-6">
-        <SectionHeader index="04" eyebrow={t.eyebrow} title={t.title} description={t.description} />
+        <SectionHeader title={t.title} description={t.description} />
 
         <div className="grid sm:grid-cols-2 gap-px rounded-xl border border-line bg-line overflow-hidden">
-          {skillHighlights.map((skill, i) => {
+          {skillHighlights.map((skill) => {
             const Icon = highlightIcons[skill.icon];
             return (
-              <Reveal key={skill.title} delay={(i % 2) * 0.06} className="bg-surface p-6 flex flex-col">
+              <div key={skill.title} className="bg-surface p-6 flex flex-col">
                 <Icon aria-hidden className="w-5 h-5 text-accent" />
                 <h3 className="mt-4 text-lg font-semibold tracking-tight text-fg">{skill.title}</h3>
                 <p className="mt-2 text-sm text-muted leading-relaxed flex-grow">{skill.description}</p>
                 <p className="mt-4 font-mono text-xs text-accent">{skill.result}</p>
-              </Reveal>
+              </div>
             );
           })}
         </div>
 
-        <Reveal className="mt-14">
+        <div className="mt-14">
           <h3 className="label mb-2">{t.stack}</h3>
           <dl className="divide-y divide-line border-y border-line">
             {skillGroups.map((group) => (
@@ -54,7 +53,7 @@ export default function Skills({ locale }: { locale: Locale }) {
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
