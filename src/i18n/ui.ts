@@ -28,6 +28,7 @@ const pt = {
   hero: {
     downloadCv: "Baixar currículo",
     viewProjects: "Ver projetos",
+    intro: { prompt: "quem é o Arthur?", unit: "tokens" },
     agent: {
       title: "Pergunte ao meu agente",
       subtitle: "Ele busca a resposta nos dados deste site.",
@@ -65,6 +66,8 @@ const pt = {
     title: "O que eu entrego",
     description: "Do modelo de linguagem ao banco de dados e à interface, com resultado medido sempre que possível.",
     stack: "Stack",
+    stackHint: "Passe o mouse ou toque numa tecnologia para ver onde ela aparece.",
+    usedIn: "Aparece em",
   },
   certifications: {
     title: "Cursos e certificados",
@@ -115,6 +118,7 @@ const en: Dictionary = {
   hero: {
     downloadCv: "Download résumé (PT)",
     viewProjects: "See projects",
+    intro: { prompt: "who is Arthur?", unit: "tokens" },
     agent: {
       title: "Ask my agent",
       subtitle: "It looks the answer up in this site's data.",
@@ -152,6 +156,8 @@ const en: Dictionary = {
     title: "What I deliver",
     description: "From the language model to the database and the interface, with measured results whenever possible.",
     stack: "Stack",
+    stackHint: "Hover or tap a technology to see where it shows up.",
+    usedIn: "Shows up in",
   },
   certifications: {
     title: "Courses and certificates",

@@ -6,6 +6,7 @@ import { getDictionary, type Dictionary } from "@/i18n/ui";
 import { GithubIcon } from "./BrandIcons";
 import SectionHeader from "./SectionHeader";
 import ProjectPreview from "./ui/ProjectPreview";
+import { Rise, SpotlightCard } from "./ui/Motion";
 
 type Labels = Dictionary["projects"];
 
@@ -73,8 +74,8 @@ function Meta({ project }: { project: Project }) {
 // Estudo de caso grande: imagem, descrição e o passo a passo do projeto
 function FeaturedProject({ project, t }: { project: Project; t: Labels }) {
   return (
-    <div>
-      <article className="group card p-5 md:p-7 grid lg:grid-cols-[1.1fr_1fr] gap-8 items-start">
+    <Rise>
+      <SpotlightCard className="group card p-5 md:p-7 grid lg:grid-cols-[1.1fr_1fr] gap-8 items-start hover:border-accent/40">
         <ProjectPreview
           project={project}
           labels={previewLabels(project, t)}
@@ -83,7 +84,7 @@ function FeaturedProject({ project, t }: { project: Project; t: Labels }) {
         <div className="flex flex-col gap-5">
           <div>
             <p className="label text-accent">{t.featured}</p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-fg">{project.title}</h3>
+            <h3 className="mt-2 font-display text-3xl font-medium tracking-tight text-fg">{project.title}</h3>
           </div>
           <p className="text-muted leading-relaxed">{project.description}</p>
           {project.steps && (
@@ -103,29 +104,29 @@ function FeaturedProject({ project, t }: { project: Project; t: Labels }) {
           <Stack items={project.stack} />
           <ProjectLinks project={project} t={t} />
         </div>
-      </article>
-    </div>
+      </SpotlightCard>
+    </Rise>
   );
 }
 
-function ProjectCard({ project, t }: { project: Project; t: Labels }) {
+function ProjectCard({ project, t, index }: { project: Project; t: Labels; index: number }) {
   return (
-    <div className="h-full">
-      <article className="group card h-full p-4 md:p-5 flex flex-col gap-5 transition-colors hover:border-line-strong">
+    <Rise className="h-full" delay={(index % 2) * 0.08}>
+      <SpotlightCard className="group card h-full p-4 md:p-5 flex flex-col gap-5 hover:border-accent/40 hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(60,30,10,0.45)]">
         <ProjectPreview
           project={project}
           labels={previewLabels(project, t)}
           sizes="(min-width: 768px) 460px, 100vw"
         />
         <div className="flex flex-col gap-3 flex-1">
-          <h3 className="text-lg font-semibold tracking-tight text-fg">{project.title}</h3>
+          <h3 className="font-display text-xl font-medium tracking-tight text-fg">{project.title}</h3>
           <p className="text-sm text-muted leading-relaxed">{project.description}</p>
           <Meta project={project} />
         </div>
         <Stack items={project.stack} />
         <ProjectLinks project={project} t={t} />
-      </article>
-    </div>
+      </SpotlightCard>
+    </Rise>
   );
 }
 
@@ -143,8 +144,8 @@ export default function Projects({ locale }: { locale: Locale }) {
         <div className="space-y-6">
           {featured && <FeaturedProject project={featured} t={t} />}
           <div className="grid md:grid-cols-2 gap-6">
-            {rest.map((project) => (
-              <ProjectCard key={project.slug} project={project} t={t} />
+            {rest.map((project, i) => (
+              <ProjectCard key={project.slug} project={project} t={t} index={i} />
             ))}
           </div>
         </div>

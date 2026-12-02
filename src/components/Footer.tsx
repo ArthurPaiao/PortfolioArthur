@@ -8,7 +8,7 @@ export default function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).footer;
 
   return (
-    <footer className="border-t border-line">
+    <footer className="stage bg-bg text-fg border-t border-line">
       <div className="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
         <div className="text-center sm:text-left">
           <p className="text-fg font-medium">

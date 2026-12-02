@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/ui";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import SectionHeader from "./SectionHeader";
+import { trackSpotlight } from "./ui/spotlight";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -53,8 +54,13 @@ export default function Contact({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section id="contato" className="py-20 md:py-28">
-      <div className="max-w-5xl mx-auto px-6">
+    <section id="contato" className="stage relative overflow-hidden bg-bg text-fg py-20 md:py-28">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(50rem 26rem at 85% 0%, rgba(255,138,76,0.12), transparent 70%)" }}
+      />
+      <div className="relative max-w-5xl mx-auto px-6">
         <SectionHeader title={t.title} description={t.description} />
 
         <div className="grid lg:grid-cols-[1fr_1.3fr] gap-8 lg:gap-12">
@@ -65,7 +71,8 @@ export default function Contact({ locale }: { locale: Locale }) {
                 href={href}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noreferrer" : undefined}
-                className="card group flex items-center gap-4 p-4 transition-colors hover:border-line-strong"
+                onMouseMove={trackSpotlight}
+                className="card spotlight group flex items-center gap-4 p-4 hover:border-accent/40"
               >
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-2 text-muted group-hover:bg-accent-soft group-hover:text-accent transition-colors">
                   <Icon className="w-[18px] h-[18px]" />

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, Check, LoaderCircle } from "lucide-react";
 import type { AgentQuestion } from "@/data/agent";
+import { trackSpotlight } from "../ui/spotlight";
 
 type Labels = {
   title: string;
@@ -71,9 +72,9 @@ export default function AskAgent({ questions, labels }: { questions: AgentQuesti
     []
   );
 
-  // Primeira pergunta roda sozinha, para quem chega já ver o agente trabalhando
+  // Primeira pergunta roda sozinha, logo depois da abertura do nome, para quem chega ver o agente trabalhando
   useEffect(() => {
-    const start = window.setTimeout(() => ask(questions[0], reduced), reduced ? 0 : 700);
+    const start = window.setTimeout(() => ask(questions[0], reduced), reduced ? 0 : 2400);
     return () => {
       window.clearTimeout(start);
       clearTimers();
@@ -90,14 +91,17 @@ export default function AskAgent({ questions, labels }: { questions: AgentQuesti
   }
 
   return (
-    <div className="card overflow-hidden shadow-[0_18px_50px_-28px_rgba(17,17,16,0.35)]">
+    <div
+      onMouseMove={trackSpotlight}
+      className="card spotlight overflow-hidden shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] ring-1 ring-accent/10"
+    >
       <div className="flex items-center gap-3 px-5 pt-5">
         <span
           aria-hidden
           className="relative grid place-items-center w-9 h-9 rounded-full bg-accent-soft text-accent text-sm font-semibold"
         >
           AP
-          <span className="absolute -right-0.5 -bottom-0.5 w-2.5 h-2.5 rounded-full bg-accent ring-2 ring-surface" />
+          <span className="absolute -right-0.5 -bottom-0.5 w-2.5 h-2.5 rounded-full bg-teal ring-2 ring-surface" />
         </span>
         <div className="min-w-0">
           <p className="font-medium text-fg leading-tight">{labels.title}</p>
@@ -123,10 +127,10 @@ export default function AskAgent({ questions, labels }: { questions: AgentQuesti
                 initial={reduced ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, ease: EASE }}
-                className="flex items-center gap-2 font-mono text-xs text-subtle"
+                className="flex w-fit max-w-full items-center gap-2 rounded-md border border-line bg-bg/60 px-2.5 py-1 font-mono text-xs text-muted"
               >
                 {toolDone ? (
-                  <Check aria-hidden className="w-3.5 h-3.5 shrink-0 text-accent" />
+                  <Check aria-hidden className="w-3.5 h-3.5 shrink-0 text-teal" />
                 ) : (
                   <LoaderCircle aria-hidden className="w-3.5 h-3.5 shrink-0 animate-spin" />
                 )}
@@ -156,7 +160,7 @@ export default function AskAgent({ questions, labels }: { questions: AgentQuesti
                 </button>
                 {navigated && (
                   <span className="flex items-center gap-1.5 font-mono text-xs text-subtle">
-                    <Check aria-hidden className="w-3.5 h-3.5 text-accent" />
+                    <Check aria-hidden className="w-3.5 h-3.5 text-teal" />
                     {`scroll_to("#${current.section}")`}
                   </span>
                 )}

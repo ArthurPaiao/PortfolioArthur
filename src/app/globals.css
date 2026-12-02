@@ -5,53 +5,83 @@
 
 /*
  * Tokens semânticos: cada tema redefine as variáveis e os componentes só usam os nomes.
- * Neutros quentes com um único acento verde; o verde escuro passa de 4.5:1 sobre o fundo claro.
+ * Papel quente com tinta escura, laranja-brasa como cor principal e verde-água como segunda cor
+ * (chamadas de ferramenta, dados). As áreas "palco" (topo e contato) são sempre escuras.
  */
-:root {
-  /* Curvas de saída fortes: o movimento começa rápido e assenta devagar */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-}
-
 :root,
 [data-theme="light"] {
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --surface-2: #f3f3f1;
-  --line: #e5e4e0;
-  --line-strong: #cfcdc7;
-  --fg: #111110;
-  --muted: #4a4a46;
-  --subtle: #6e6d68;
-  --accent: #047857;
-  --accent-strong: #065f46;
-  --accent-soft: rgba(4, 120, 87, 0.08);
+  --bg: #f6f1e7;
+  --bg-alt: #eee5d5;
+  --surface: #fffcf6;
+  --surface-2: #f1e9dc;
+  --line: #e2d7c5;
+  --line-strong: #cbbca3;
+  --fg: #1c1915;
+  --muted: #4d463c;
+  --subtle: #6f6555;
+  --accent: #c2410c;
+  --accent-strong: #9a3412;
+  --accent-soft: rgba(194, 65, 12, 0.1);
   --accent-fg: #ffffff;
+  --teal: #0f766e;
+  --teal-soft: rgba(15, 118, 110, 0.1);
+  --glow: rgba(194, 65, 12, 0.1);
   --danger: #b42318;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0b0b0a;
-  --surface: #131312;
-  --surface-2: #1a1a18;
-  --line: #262624;
-  --line-strong: #3a3a37;
-  --fg: #f4f4f2;
-  --muted: #b3b3ad;
-  --subtle: #85857f;
-  --accent: #34d399;
-  --accent-strong: #6ee7b7;
-  --accent-soft: rgba(52, 211, 153, 0.1);
-  --accent-fg: #052e22;
+  --bg: #12100d;
+  --bg-alt: #181512;
+  --surface: #1c1915;
+  --surface-2: #25211b;
+  --line: #2e2922;
+  --line-strong: #453d32;
+  --fg: #f3ece0;
+  --muted: #c4b8a4;
+  --subtle: #978b77;
+  --accent: #fb8a4e;
+  --accent-strong: #fdba8c;
+  --accent-soft: rgba(251, 138, 78, 0.12);
+  --accent-fg: #1c0d04;
+  --teal: #5eead4;
+  --teal-soft: rgba(94, 234, 212, 0.1);
+  --glow: rgba(251, 138, 78, 0.12);
   --danger: #f97066;
+  color-scheme: dark;
+}
+
+/* Palco: topo e contato. Redefine os mesmos nomes, então tudo dentro se adapta sozinho.
+   O fundo fica por conta de bg-bg no elemento, para o navbar poder ficar transparente. */
+.stage {
+  --bg: #17130f;
+  --bg-alt: #17130f;
+  --surface: #211c16;
+  --surface-2: #2c261e;
+  --line: #3a3229;
+  --line-strong: #54493b;
+  --fg: #f6efe3;
+  --muted: #cdbfaa;
+  --subtle: #a1937d;
+  --accent: #ff8a4c;
+  --accent-strong: #ffb48a;
+  --accent-soft: rgba(255, 138, 76, 0.14);
+  --accent-fg: #1c0d04;
+  --teal: #5eead4;
+  --teal-soft: rgba(94, 234, 212, 0.12);
+  --glow: rgba(255, 138, 76, 0.16);
   color-scheme: dark;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans), -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
   --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
@@ -73,6 +103,7 @@
 @layer components {
   .card {
     background-color: var(--surface);
+    transition: border-color 0.2s ease, transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
     border: 1px solid var(--line);
     border-radius: 0.75rem;
   }
@@ -93,11 +124,11 @@
     transform: scale(0.97);
   }
   .btn-primary {
-    background-color: var(--fg);
-    color: var(--bg);
+    background-color: var(--accent);
+    color: var(--accent-fg);
   }
   .btn-primary:hover {
-    background-color: color-mix(in oklab, var(--fg) 85%, var(--bg));
+    background-color: var(--accent-strong);
   }
   .btn-ghost {
     border: 1px solid var(--line-strong);
@@ -143,6 +174,27 @@
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--subtle);
+  }
+
+  /* Brilho que segue o cursor dentro do card (posição em --x/--y, ver ui/spotlight.ts) */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), var(--glow), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .spotlight:hover::before,
+  .spotlight:focus-within::before {
+    opacity: 1;
   }
 
   /* Perguntas do agente do topo */

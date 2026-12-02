@@ -77,10 +77,11 @@ export default function Navbar({ locale }: { locale: Locale }) {
     return () => observer.disconnect();
   }, []);
 
+  // No topo o menu fica sobre o palco escuro do Hero, então usa as cores do palco
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 border-b transition-[background-color,border-color] duration-200 ${
-        scrolled || open ? "bg-bg/85 backdrop-blur-md border-line" : "bg-transparent border-transparent"
+        scrolled || open ? "bg-bg/85 backdrop-blur-md border-line" : "stage bg-transparent border-transparent"
       }`}
     >
       <nav className="max-w-5xl mx-auto px-6">

@@ -7,16 +7,19 @@ import { getProfile } from "@/data/profile";
 import type { Locale } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/ui";
 import AskAgent from "./hero/AskAgent";
+import TokenName from "./hero/TokenName";
 import { getAgentQuestions } from "@/data/agent";
+
+const ease = [0.23, 1, 0.32, 1] as const;
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.07, delayChildren: 0.35 } },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 12, filter: "blur(4px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] as const } },
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
 };
 
 export default function Hero({ locale }: { locale: Locale }) {
@@ -30,26 +33,53 @@ export default function Hero({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <section id="inicio">
-      <div className="max-w-5xl mx-auto px-6 pt-32 md:pt-40 pb-20 md:pb-24">
-        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-12 items-center">
+    <section id="inicio" className="stage relative overflow-hidden bg-bg text-fg">
+      {/* Luz de brasa atrás do nome e uma trama fina de pontos; só decoração */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(60rem 28rem at 18% 22%, rgba(255,138,76,0.13), transparent 70%), radial-gradient(40rem 24rem at 92% 80%, rgba(94,234,212,0.06), transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage: "radial-gradient(rgba(246,239,227,0.07) 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+          maskImage: "linear-gradient(to bottom, black, transparent 85%)",
+        }}
+      />
+
+      <div className="relative max-w-6xl mx-auto px-6 pt-28 md:pt-32 pb-20 md:pb-28">
+        <h1 className="sr-only">
+          {profile.name}, {profile.role}
+        </h1>
+
+        <TokenName
+          wide="ARTHUR PAIÃO"
+          narrow={"ARTHUR\nPAIÃO"}
+          prompt={t.intro.prompt}
+          unit={t.intro.unit}
+          locale={locale === "pt" ? "pt-BR" : "en-US"}
+        />
+
+        <div className="mt-10 md:mt-14 grid lg:grid-cols-[1fr_1fr] gap-12 items-start">
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.p
               variants={item}
               className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3 py-1 text-sm text-muted"
             >
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse-dot" />
+              <span className="w-2 h-2 rounded-full bg-teal animate-pulse-dot" />
               {profile.currentPosition}
             </motion.p>
 
-            <motion.h1
+            <motion.p
               variants={item}
-              className="mt-6 text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-fg leading-[1.05]"
+              className="mt-6 font-display text-3xl md:text-4xl tracking-tight text-fg leading-[1.1]"
             >
-              {profile.name}
-            </motion.h1>
-
-            <motion.p variants={item} className="mt-4 text-xl md:text-2xl tracking-tight text-muted">
               {profile.role}
             </motion.p>
 
@@ -94,12 +124,11 @@ export default function Hero({ locale }: { locale: Locale }) {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 0.6, delay: 0.55, ease }}
           >
             <AskAgent questions={getAgentQuestions(locale)} labels={t.agent} />
           </motion.div>
         </div>
-
       </div>
     </section>
   );
