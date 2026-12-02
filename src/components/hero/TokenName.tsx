@@ -70,7 +70,8 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
       const v = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback;
       colors = [v("--fg", colors[0]), v("--accent", colors[1]), v("--teal", colors[2]), v("--subtle", colors[3])];
       monoFamily = v("--font-geist-mono", "monospace");
-      return v("--font-fraunces", "Georgia");
+      // Sans pesada rasteriza mais legível que a serifada em grade de caracteres
+      return v("--font-geist-sans", "system-ui");
     };
 
     // Rasteriza o texto num canvas fora da tela e marca as células que caem dentro das letras
@@ -85,26 +86,29 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
 
       const display = readStyle();
       const lines = (height / width > 0.33 ? narrow : wide).split("\n");
-      cellSize = width < 640 ? 5 : width < 1024 ? 6 : 7;
+      cellSize = width < 640 ? 6 : width < 1024 ? 7 : 8;
 
       const off = document.createElement("canvas");
       off.width = width;
       off.height = height;
       const o = off.getContext("2d", { willReadFrequently: true });
       if (!o) return;
-      const weight = 900;
-      // Ajusta o tamanho da fonte para caber na largura e na altura
+      const weight = 800;
+      // Ajusta o tamanho pela caixa real das letras (maiúsculas e o til do Ã), na largura e na altura
       o.font = `${weight} 100px ${display}`;
-      const widest = Math.max(...lines.map((l) => o.measureText(l).width));
-      const byWidth = (width * 0.98 * 100) / widest;
-      const byHeight = (height / (lines.length * 1.02)) * 0.95;
-      const size = Math.min(byWidth, byHeight);
+      const metrics = lines.map((l) => o.measureText(l));
+      const widest = Math.max(...metrics.map((m) => m.width));
+      const asc = Math.max(...metrics.map((m) => m.actualBoundingBoxAscent));
+      const desc = Math.max(...metrics.map((m) => m.actualBoundingBoxDescent));
+      const gap = 0.12; // espaço entre linhas, em fração do tamanho
+      const blockH = (lines.length * (asc + desc)) / 100 + (lines.length - 1) * gap;
+      const size = Math.min((width * 0.98 * 100) / widest, (height * 0.94) / blockH);
       o.font = `${weight} ${size}px ${display}`;
       o.textBaseline = "alphabetic";
       o.fillStyle = "#fff";
-      const lineH = size * 1.02;
-      const top = (height - lineH * lines.length) / 2;
-      lines.forEach((line, i) => o.fillText(line, 0, top + lineH * i + size * 0.86));
+      const lineStep = ((asc + desc) / 100 + gap) * size;
+      const top = (height - blockH * size) / 2;
+      lines.forEach((line, i) => o.fillText(line, 0, top + (asc / 100) * size + lineStep * i));
       const data = o.getImageData(0, 0, width, height).data;
 
       cells = [];
@@ -112,8 +116,8 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
       for (let y = cellSize / 2; y < height; y += cellSize) {
         for (let x = cellSize / 2; x < width; x += cellSize) {
           const alpha = data[((y | 0) * width + (x | 0)) * 4 + 3];
-          const inside = alpha > 110;
-          if (!inside && Math.random() > 0.035) continue;
+          const inside = alpha > 100;
+          if (!inside && Math.random() > 0.025) continue;
           if (inside) letterCount++;
           const r = Math.random();
           cells.push({
@@ -134,7 +138,8 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
     const draw = (now: number) => {
       const t = finished ? Infinity : (now - start) / 1000;
       ctx.clearRect(0, 0, width, height);
-      ctx.font = `500 ${cellSize * 1.08}px ${monoFamily}`;
+      ctx.font = `600 ${cellSize * 1.12}px ${monoFamily}`;
+      const tile = cellSize - 1;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       let locked = 0;
@@ -155,7 +160,13 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
           if (resampling && k > 0.9) c.char = pick();
           continue;
         }
-        if (!c.faint) locked++;
+        if (!c.faint) {
+          locked++;
+          // Ladrilho apagado atrás de cada token: dá corpo à letra sem perder a textura
+          ctx.globalAlpha = 0.09;
+          ctx.fillStyle = colors[c.color === 0 ? 0 : c.color];
+          ctx.fillRect(c.x - tile / 2, c.y - tile / 2, tile, tile);
+        }
         ctx.globalAlpha = c.faint ? 0.14 : 1;
         ctx.fillStyle = c.faint ? colors[3] : colors[c.color];
         ctx.fillText(c.char, c.x, c.y);
@@ -231,7 +242,7 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
     let cancelled = false;
     // Fontes só baixam quando algo as usa; pede as duas antes de rasterizar o nome
     readStyle();
-    const display = getComputedStyle(canvas).getPropertyValue("--font-fraunces").trim() || "Georgia";
+    const display = getComputedStyle(canvas).getPropertyValue("--font-geist-sans").trim() || "system-ui";
     Promise.all([document.fonts.load(`900 100px ${display}`), document.fonts.load(`500 12px ${monoFamily}`)])
       .catch(() => undefined)
       .then(() => document.fonts.ready)
@@ -272,7 +283,7 @@ export default function TokenName({ wide, narrow, prompt, unit, locale }: Props)
         <span ref={promptRef} />
         <span className="inline-block w-2 h-4 -mb-0.5 ml-1 bg-accent animate-blink-caret" />
       </p>
-      <canvas ref={canvasRef} className="mt-4 block w-full aspect-[2.3/1] sm:aspect-[3.4/1] lg:aspect-[6.4/1]" />
+      <canvas ref={canvasRef} className="mt-4 block w-full aspect-[2.2/1] lg:aspect-[7/1]" />
       <p className="mt-2 text-right font-mono text-xs text-subtle">
         <span ref={counterRef} />
       </p>
