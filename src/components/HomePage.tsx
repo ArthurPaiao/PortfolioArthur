@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Hobbies from "@/components/Hobbies";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
@@ -9,7 +8,6 @@ import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
-import ClickSparkles from "@/components/ui/ClickSparkles";
 import { getProfile } from "@/data/profile";
 import { localePath, type Locale } from "@/i18n/locales";
 
@@ -39,12 +37,10 @@ export default function HomePage({ locale }: { locale: Locale }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <ScrollProgress />
-      <ClickSparkles />
       <Navbar locale={locale} />
       <main>
         <Hero locale={locale} />
         <About locale={locale} />
-        <Hobbies locale={locale} />
         <Experience locale={locale} />
         <Projects locale={locale} />
         <Skills locale={locale} />

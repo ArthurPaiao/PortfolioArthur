@@ -1,20 +1,10 @@
 import { ImageResponse } from "next/og";
-import { avatarIdle } from "@/components/pixel/avatar";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-const PX = 9;
-// Cabeça do avatar (16x16) centralizada sobre o céu noturno do site
-const head = avatarIdle.rows.slice(0, 16).flatMap((row, y) =>
-  [...row].flatMap((ch, x) => {
-    const color = avatarIdle.palette[ch];
-    return color ? [{ x, y, color }] : [];
-  })
-);
-
+// Ícone da tela inicial do iOS: monograma "AP" com o ponto verde do site
 export default function AppleIcon() {
-  const offset = (180 - 16 * PX) / 2;
   return new ImageResponse(
     (
       <div
@@ -22,23 +12,17 @@ export default function AppleIcon() {
           width: "100%",
           height: "100%",
           display: "flex",
-          position: "relative",
-          background: "linear-gradient(to bottom, #140c2e 0%, #140c2e 50%, #3b2a6e 50%)",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#111110",
+          color: "#fafaf9",
+          fontSize: 80,
+          fontWeight: 700,
+          letterSpacing: -3,
         }}
       >
-        {head.map((p, i) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: offset + p.x * PX,
-              top: offset + 6 + p.y * PX,
-              width: PX,
-              height: PX,
-              background: p.color,
-            }}
-          />
-        ))}
+        AP
+        <div style={{ display: "flex", width: 16, height: 16, borderRadius: 8, background: "#34d399", marginLeft: 6, marginTop: 40 }} />
       </div>
     ),
     size

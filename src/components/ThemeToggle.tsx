@@ -3,8 +3,7 @@
 import { useLayoutEffect } from "react";
 import type { Locale } from "@/i18n/locales";
 import { getDictionary } from "@/i18n/ui";
-import PixelArt from "./pixel/PixelArt";
-import { moon, sun } from "./pixel/icons";
+import { Moon, Sun } from "lucide-react";
 
 function currentTheme() {
   return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
@@ -43,11 +42,11 @@ export default function ThemeToggle({ locale, className = "" }: { locale: Locale
       onClick={toggle}
       aria-label={t.label}
       title={t.title}
-      className={`relative w-10 h-10 inline-flex items-center justify-center hover:bg-surface-2 transition-colors ${className}`}
+      className={`relative w-9 h-9 inline-flex items-center justify-center rounded-md text-muted hover:text-fg hover:bg-surface-2 transition-colors ${className}`}
     >
-      {/* Noite ativa mostra o sol (ir para o dia) e vice-versa */}
-      <PixelArt map={sun} scale={2} className="hidden dark:block" />
-      <PixelArt map={{ ...moon, palette: { M: "#5b4b94" } }} scale={2} className="block dark:hidden" />
+      {/* Tema escuro ativo mostra o sol (ir para o claro) e vice-versa */}
+      <Sun aria-hidden className="w-4 h-4 hidden dark:block" />
+      <Moon aria-hidden className="w-4 h-4 block dark:hidden" />
     </button>
   );
 }

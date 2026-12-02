@@ -1,22 +1,5 @@
-// Lado pessoal do portfólio: falas do avatar e hobbies.
+// Lado pessoal do portfólio: hobbies e o próximo projeto pessoal.
 import { tr, type Locale, type Localized } from "@/i18n/locales";
-
-export const avatarLines: Localized<string[]> = {
-  pt: [
-    "Olá, viajante! Eu sou o Arthur. Clique em mim que eu pulo.",
-    "Classe: AI Engineer e Full Stack. Agentes em Python, Java e Spring Boot no back, React no front.",
-    "Missão atual: achar minha primeira vaga júnior. Tem uma? Me chama!",
-    "Nas horas livres: Valorant, The Witcher 3 e muito anime.",
-    "Próxima fase: criar meus próprios jogos. Em breve por aqui!",
-  ],
-  en: [
-    "Hello, traveler! I'm Arthur. Click me and I'll jump.",
-    "Class: AI Engineer and Full Stack. Agents in Python, Java and Spring Boot on the back, React on the front.",
-    "Current quest: landing my first junior role. Got one? Reach out!",
-    "In my free time: Valorant, The Witcher 3 and lots of anime.",
-    "Next level: making my own games. Coming soon!",
-  ],
-};
 
 export type HobbyIcon = "crosshair" | "sword" | "katana" | "cursedFlame" | "strawHat" | "levelUp";
 
