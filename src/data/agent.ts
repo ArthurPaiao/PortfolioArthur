@@ -27,8 +27,8 @@ const questions: QuestionData[] = [
     question: { pt: "Mostra um projeto de IA", en: "Show me an AI project" },
     tool: 'search_projects({"topic": "ai"})',
     answer: {
-      pt: "O agente de atendimento de uma loja de instrumentos, em Python puro. Ele escolhe entre 7 ferramentas para consultar produtos e pedidos, e as regras de preço ficam em código com 141 testes.",
-      en: "A customer service agent for a musical instrument store, in plain Python. It picks one of 7 tools to look up products and orders, and the pricing rules live in code with 141 tests.",
+      pt: "O Jobhunter: agentes em Python que buscam vagas júnior em vários sites, acompanham as candidaturas pelo Gmail e avisam pelo Telegram. Rodam sozinhos no GitHub Actions.",
+      en: "Jobhunter: Python agents that search several job sites for junior roles, track applications through Gmail and send alerts on Telegram. They run on their own in GitHub Actions.",
     },
     section: "projetos",
   },

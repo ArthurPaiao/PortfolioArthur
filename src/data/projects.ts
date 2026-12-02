@@ -33,50 +33,35 @@ type ProjectData = Omit<Project, "title" | "description" | "stack" | "result" | 
 // A ordem define a ordem na página: o primeiro "featured" vira o estudo de caso grande.
 export const projects: ProjectData[] = [
   {
-    slug: "agente-atendimento",
-    image: "/projects/agente-atendimento.png",
+    slug: "jobhunter",
+    image: "/projects/jobhunter.png",
     illustrative: true,
-    title: { pt: "Agente de Atendimento com Tool Calling", en: "Customer Service Agent with Tool Calling" },
+    title: "Jobhunter",
     description: {
-      pt: "Agente de IA para uma loja de instrumentos musicais, feito em Python puro, sem framework de agentes, para o case de AI Engineer da Artefact. O modelo decide sozinho quando consultar produtos, pedidos ou o manual de políticas, e as regras de preço, frete e devolução ficam em código testado, não no prompt.",
-      en: "AI agent for a musical instrument store, built in plain Python with no agent framework, for Artefact's AI Engineer case. The model decides on its own when to look up products, orders or the policy manual, and the pricing, shipping and return rules live in tested code, not in the prompt.",
+      pt: "Agentes que buscam vagas júnior em vários sites, acompanham as candidaturas pelo Gmail e avisam pelo Telegram. Rodam sozinhos no GitHub Actions, com dados no Supabase e dashboard na Vercel.",
+      en: "Agents that search several job sites for junior roles, track applications through Gmail and send alerts on Telegram. They run on their own in GitHub Actions, with data in Supabase and a dashboard on Vercel.",
+    },
+    stack: {
+      pt: ["Python", "Agentes de IA", "GitHub Actions", "Supabase", "Telegram API"],
+      en: ["Python", "AI agents", "GitHub Actions", "Supabase", "Telegram API"],
     },
     steps: {
       pt: [
-        "Lê a pergunta do cliente e escolhe entre 7 ferramentas",
-        "Busca no manual de políticas com BM25",
-        "Confere a identidade antes de mostrar um pedido",
-        "Responde com o dado da ferramenta ou passa para um humano",
+        "Busca vagas júnior em vários sites de emprego",
+        "Acompanha o andamento das candidaturas pelo Gmail",
+        "Guarda tudo no Supabase e mostra num dashboard na Vercel",
+        "Avisa pelo Telegram quando aparece algo novo",
       ],
       en: [
-        "Reads the customer's question and picks one of 7 tools",
-        "Searches the policy manual with BM25",
-        "Checks identity before showing an order",
-        "Answers with the tool's data or hands off to a human",
+        "Searches several job sites for junior roles",
+        "Tracks how each application is going through Gmail",
+        "Stores everything in Supabase and shows it on a Vercel dashboard",
+        "Sends a Telegram alert when something new shows up",
       ],
     },
-    stack: ["Python", "LLM", "Tool calling", "Gemini API", "BM25", "pytest"],
-    result: { pt: "141 testes automatizados, sem rede", en: "141 automated tests, no network needed" },
-    icon: "bot",
-    githubUrl: "https://github.com/ArthurPaiao/Desafio_tecnico_Artefact",
+    status: { pt: "Em uso", en: "In use" },
+    icon: "search",
     featured: true,
-  },
-  {
-    slug: "srm-credit-engine",
-    image: "/projects/srm-credit-engine.png",
-    illustrative: true,
-    title: { pt: "SRM Credit Engine — Desafio Técnico", en: "SRM Credit Engine — Technical Challenge" },
-    description: {
-      pt: "Sistema full stack de precificação e liquidação de recebíveis para um FIDC, em BRL e USD, com precisão decimal e liquidação idempotente. API REST em Spring Boot com PostgreSQL e Flyway, motor de cálculo com Strategy, controle de concorrência com locks transacionais, importação CSV, liquidação em lote e front-end em React + TypeScript + Material UI.",
-      en: "Full stack system for pricing and settling receivables for a FIDC (a Brazilian receivables fund), in BRL and USD, with decimal precision and idempotent settlement. Spring Boot REST API with PostgreSQL and Flyway, a pricing engine built on the Strategy pattern, concurrency control with transactional locks, CSV import, batch settlement and a React + TypeScript + Material UI front end.",
-    },
-    stack: ["Java 21", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Material UI", "Docker", "Testcontainers"],
-    result: {
-      pt: "152 testes automatizados (120 back-end + 32 front-end)",
-      en: "152 automated tests (120 back end + 32 front end)",
-    },
-    icon: "landmark",
-    githubUrl: "https://github.com/ArthurPaiao/Desafio_tecnico_SRM",
   },
   {
     slug: "comparador-supermercados",
@@ -94,22 +79,6 @@ export const projects: ProjectData[] = [
     },
     status: { pt: "MVP local", en: "Local MVP" },
     icon: "shopping-cart",
-  },
-  {
-    slug: "jobhunter",
-    image: "/projects/jobhunter.png",
-    illustrative: true,
-    title: "Jobhunter",
-    description: {
-      pt: "Agentes que buscam vagas júnior em vários sites, acompanham as candidaturas pelo Gmail e avisam pelo Telegram. Rodam sozinhos no GitHub Actions, com dados no Supabase e dashboard na Vercel.",
-      en: "Agents that search several job sites for junior roles, track applications through Gmail and send alerts on Telegram. They run on their own in GitHub Actions, with data in Supabase and a dashboard on Vercel.",
-    },
-    stack: {
-      pt: ["Python", "Agentes de IA", "GitHub Actions", "Supabase", "Telegram API"],
-      en: ["Python", "AI agents", "GitHub Actions", "Supabase", "Telegram API"],
-    },
-    status: { pt: "Em uso", en: "In use" },
-    icon: "search",
   },
   {
     slug: "forja",

@@ -95,8 +95,8 @@ const skillHighlightData: (Omit<SkillHighlight, "title" | "description" | "resul
       en: "Agents that call real tools, with business rules in tested code and document search so answers come with a source.",
     },
     result: {
-      pt: "141 testes no agente de atendimento",
-      en: "141 tests in the customer service agent",
+      pt: "Guru: agente em produção no time da Cielo",
+      en: "Guru: an agent in production on a Cielo team",
     },
     tags: ["Python", "LLMs", "Tool calling", "RAG"],
     icon: "bot",
@@ -131,8 +131,8 @@ const skillHighlightData: (Omit<SkillHighlight, "title" | "description" | "resul
       en: "Unit and integration tests from day one, code review and refactoring with SOLID.",
     },
     result: {
-      pt: "152 testes no SRM Credit Engine",
-      en: "152 tests in the SRM Credit Engine",
+      pt: "164 testes no comparador de preços",
+      en: "164 tests in the price comparator",
     },
     tags: ["JUnit", "Mockito", "Vitest"],
     icon: "flask",
